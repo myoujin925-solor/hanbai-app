@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="販売管理"><meta name="theme-color" content="#f2f2f7">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>販売管理</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#000;--sub:#6c6c70;--ln:#e5e5ea;--ac:#007aff;--gr:#248a3d;--rd:#d70015;--fill:#e9e9ee;--bar:rgba(0,122,255,.16);--nav:rgba(249,249,249,.88)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#fff;--sub:#98989f;--ln:#38383a;--ac:#0a84ff;--gr:#30d158;--rd:#ff453a;--fill:#2c2c2e;--bar:rgba(10,132,255,.32);--nav:rgba(30,30,30,.88)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:17px/1.35 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;-webkit-text-size-adjust:100%}
+#app{height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(100px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+h1{font-size:34px;font-weight:700;margin:10px 0 12px}
+h2,h3{font-size:13px;font-weight:400;color:var(--sub);margin:22px 16px 6px}
+p{margin:0 0 10px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px;margin:0 0 12px}.p0{padding:0;overflow:hidden}
+.cap{color:var(--sub);font-size:13px}.g{color:var(--gr)}.ng{color:var(--rd)}
+.big{font-size:34px;font-weight:700;margin:2px 0 8px}
+.two{display:flex;gap:28px;margin-bottom:6px}.two>div{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-top:.5px solid var(--ln)}.row:first-child{border-top:0}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:none;color:var(--tx);font:inherit;font-size:14px;padding:6px 0;border-radius:7px}
+.seg .on{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.bn{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:15px}
+.bn i{font-style:normal;color:var(--ac);font-weight:600;white-space:nowrap}.er{color:var(--rd)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-top:.5px solid var(--ln)}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}
+tr:first-child th,tr:first-child td{border-top:0;color:var(--sub);font-size:13px;font-weight:400}
+.t th,.t td{font-weight:700}.sc{overflow-x:auto;margin:-14px -4px -14px -16px}
+input,select{width:100%;height:44px;border:0;border-radius:10px;background:var(--fill);color:var(--tx);font:inherit;padding:0 12px;margin:4px 0}
+select{width:auto;max-width:60%}
+.btn,.btn2{display:block;width:100%;height:50px;border:0;border-radius:12px;font:inherit;font-weight:600;margin-top:10px}
+.btn{background:var(--ac);color:#fff}.btn2{background:none;color:var(--ac)}
+#tb{position:fixed;left:0;right:0;bottom:0;display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:var(--nav);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--ln);z-index:10}
+#tb button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#tb .on{color:var(--ac)}#tb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fab{position:fixed;right:20px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border:0;border-radius:50%;background:var(--ac);color:#fff;font-size:34px;font-weight:300;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:10}
+#sh{position:fixed;inset:0;display:none;z-index:20}#sh.on{display:block}
+.sp{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.pn{position:absolute;left:0;right:0;bottom:0;max-height:96%;overflow-y:auto;background:var(--bg);border-radius:14px 14px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.hd{display:flex;align-items:center;margin-bottom:12px}.hd>*{flex:1}.hd b{text-align:center}
+.hd button{border:0;background:none;color:var(--ac);font:inherit;text-align:left;padding:0}.hd .rd{color:var(--rd);text-align:right}
+.fl{display:flex;gap:8px;margin-bottom:4px}.fl input{flex:1;margin:0}
+.fl button,.ch button{border:0;background:var(--fill);color:var(--tx);font:inherit;font-size:15px;padding:0 14px;border-radius:18px;height:36px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ch .on{background:var(--ac);color:#fff}
+.amt{font-size:44px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;padding:2px 4px}.amt small{font-size:17px;font-weight:400;color:var(--sub);margin-left:4px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.kp button{height:48px;border:0;border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-size:22px}
+#ts{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(60,60,67,.94);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;white-space:nowrap}#ts.on{opacity:1}
+</style></head>
+<body>
+<div id="app"></div><nav id="tb"></nav><button id="fab" data-a="add" aria-label="記録を追加">+</button><div id="sh"></div><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let R=L('hb_data')||[],C=L('hb_cfg')||{remind:30},tab='home',F={t:'a',m:''},A={mode:'m',met:'s',yr:''},E=null;
+const h=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('ja-JP'),yen=n=>(n<0?'−':'')+'¥'+Math.abs(n).toLocaleString('ja-JP'),sg=n=>(n>0?'+':'')+num(n);
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>ymd(new Date());
+const live=()=>R.filter(r=>!r.x),ym=r=>r.d.slice(0,7),sum=(a,t)=>a.filter(r=>r.t==t).reduce((x,r)=>x+r.a,0);
+const sorted=a=>a.slice().sort((x,y)=>y.d.localeCompare(x.d)||y.u-x.u);
+const fd=d=>+d.slice(0,4)+'年'+ +d.slice(5,7)+'月'+ +d.slice(8)+'日（'+'日月火水木金土'[new Date(d+'T00:00').getDay()]+'）';
+const val=(x,m)=>m=='s'?sum(x,'s'):m=='c'?sum(x,'c'):sum(x,'s')-sum(x,'c');
+const cnt=(t,k,f)=>{const m={};live().filter(r=>r.t==t&&f(r)).forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.keys(m).sort((a,b)=>m[b]-m[a])};
+const top=(t,n)=>cnt(t,'i',()=>1).slice(0,n),amts=(t,i)=>cnt(t,'a',r=>r.i==i&&r.a>0).slice(0,4).map(Number);
+const due=()=>C.remind>0&&live().length&&(!C.lb||Date.now()-C.lb>C.remind*864e5);
+const save=()=>{S('hb_data',R);clearTimeout(save.t);save.t=setTimeout(sync,2500)};
+function toast(m){const t=$('#ts');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',1800)}
+const seg=(a,cur,act)=>`<div class="seg">${a.map(([v,l])=>`<button data-a="${act}" data-v="${v}" class="${v==cur?'on':''}">${l}</button>`).join('')}</div>`;
+const row=r=>`<div class="row" data-a="edit" data-v="${r.id}"><div><div>${h(r.i)}</div><div class="cap">${r.d.slice(5).replace('-','/')}${r.n?' ・ '+h(r.n):''}</div></div><b class="${r.t=='s'?'g':''}">${r.a?(r.t=='s'?'+':'−')+r.a.toLocaleString('ja-JP'):'未入力'}</b></div>`;
+const rows=l=>l.length?`<div class="card p0">${l.map(row).join('')}</div>`:'<div class="card cap">記録がありません</div>';
+const notes=z=>(z?`<div class="bn" data-a="zero">金額が未入力の記録が${z}件あります<i>確認</i></div>`:'')+(due()?`<div class="bn" data-a="bak"><span>${C.lb?Math.floor((Date.now()-C.lb)/864e5)+'日間バックアップしていません':'まだバックアップがありません'}。機種変更や故障に備えて保存しましょう</span><i>保存</i></div>`:'')+(C.err?`<div class="bn er" data-a="tab" data-v="set">同期できません：${h(C.err)}</div>`:'');
+
+function vHome(){const a=live(),n=new Date(),k=n.getFullYear()+'-'+p2(n.getMonth()+1),p=(n.getFullYear()-1)+k.slice(4),cm=a.filter(r=>ym(r)==k),pm=a.filter(r=>ym(r)==p),s=sum(cm,'s'),c=sum(cm,'c'),ps=sum(pm,'s');
+return `<h1>ホーム</h1>${notes(a.filter(r=>!r.a).length)}
+<div class="card"><div class="cap">${n.getMonth()+1}月の収支</div><div class="big ${s<c?'ng':''}">${yen(s-c)}</div><div class="two"><div><span class="cap">売上</span><b class="g">${yen(s)}</b></div><div><span class="cap">仕入</span><b>${yen(c)}</b></div></div>${pm.length?`<div class="cap">前年同月の売上 ${yen(ps)}（${sg(s-ps)}）</div>`:''}</div>
+<div class="card"><div class="cap">通算</div><div class="two" style="margin-top:6px"><div><span class="cap">総売上</span><b class="g">${yen(sum(a,'s'))}</b></div><div><span class="cap">総仕入</span><b>${yen(sum(a,'c'))}</b></div><div><span class="cap">現在収支</span><b>${yen(val(a,'b'))}</b></div></div></div>
+<h2>最近の記録</h2>${rows(sorted(a).slice(0,5))}`}
+
+function vList(){let a=sorted(live());const z=a.filter(r=>!r.a).length;
+if(F.t=='s'||F.t=='c')a=a.filter(r=>r.t==F.t);if(F.t=='z')a=a.filter(r=>!r.a);if(F.m)a=a.filter(r=>ym(r)==F.m);
+let o='',d='';a.slice(0,500).forEach(r=>{if(r.d!=d){o+=(d?'</div>':'')+`<h3>${fd(r.d)}</h3><div class="card p0">`;d=r.d}o+=row(r)});if(d)o+='</div>';
+return `<h1>記録</h1>${seg([['a','すべて'],['s','売上'],['c','仕入']].concat(z?[['z','未入力']]:[]),F.t,'ft')}
+<div class="fl"><input type="month" data-c="fm" value="${F.m}">${F.m?'<button data-a="cm">解除</button>':''}</div><div class="cap" style="margin:6px 4px">${a.length}件${a.length>500?'（新しい500件を表示。月で絞り込めます）':''}</div>${o||'<div class="card cap">記録がありません</div>'}`}
+
+function vStats(){const a=live(),ys=[...new Set(a.map(r=>r.d.slice(0,4)))].sort();let o='<h1>集計</h1>'+seg([['m','月別比較'],['y','年別'],['r','販売ルート']],A.mode,'am');
+if(!a.length)return o+'<div class="card cap">記録がありません</div>';
+if(A.mode=='m'){const Y=ys.slice(-5),g=Y.map(y=>Array.from({length:12},(_,i)=>{const x=a.filter(r=>ym(r)==y+'-'+p2(i+1));return x.length?val(x,A.met):null})),mx=Math.max(1,...g.flat().map(v=>Math.abs(v||0)));
+ const cell=v=>v==null?'<td class="cap">–</td>':`<td class="${v<0?'ng':''}" style="background:linear-gradient(90deg,var(--bar) ${Math.abs(v)/mx*100}%,transparent 0)">${num(v)}</td>`;
+ o+=seg([['s','売上'],['c','仕入'],['b','収支']],A.met,'at')+`<div class="card"><div class="sc"><table><tr><th>月</th>${Y.map(y=>`<th>${y}</th>`).join('')}</tr>${Array.from({length:12},(_,i)=>`<tr><th>${i+1}月</th>${g.map(c=>cell(c[i])).join('')}</tr>`).join('')}<tr class="t"><th>合計</th>${g.map(c=>`<td>${num(c.reduce((s,v)=>s+(v||0),0))}</td>`).join('')}</tr></table></div></div><div class="cap" style="margin:0 4px">直近${Y.length}年を表示。横の帯は表の中での大きさです。</div>`}
+else if(A.mode=='y'){o+=`<div class="card"><div class="sc"><table><tr><th>年</th><th>売上</th><th>仕入</th><th>収支</th></tr>${ys.map((y,i)=>{const x=a.filter(r=>r.d.startsWith(y)),s=sum(x,'s'),c=sum(x,'c'),p=i?sum(a.filter(r=>r.d.startsWith(ys[i-1])),'s'):0;return `<tr><th>${y}</th><td>${num(s)}${p?`<div class="cap">前年比 ${sg(Math.round((s-p)/p*100))}%</div>`:''}</td><td>${num(c)}</td><td class="${s<c?'ng':''}">${num(s-c)}</td></tr>`}).join('')}<tr class="t"><th>通算</th><td>${num(sum(a,'s'))}</td><td>${num(sum(a,'c'))}</td><td>${num(val(a,'b'))}</td></tr></table></div></div>`}
+else{const x=a.filter(r=>r.t=='s'&&r.d.startsWith(A.yr)),m={};x.forEach(r=>{m[r.i]=m[r.i]||[0,0];m[r.i][0]++;m[r.i][1]+=r.a});const T=sum(x,'s')||1;
+ o+=`<select data-c="ay"><option value="">全期間</option>${ys.map(y=>`<option ${y==A.yr?'selected':''}>${y}</option>`).join('')}</select><div class="card" style="margin-top:8px"><div class="sc"><table><tr><th>項目</th><th>件数</th><th>金額</th><th>割合</th></tr>${Object.entries(m).sort((p,q)=>q[1][1]-p[1][1]).map(([k,[n,s]])=>`<tr><th>${h(k)}</th><td>${n}</td><td>${num(s)}</td><td>${Math.round(s/T*100)}%</td></tr>`).join('')}</table></div></div>`}
+return o}
+
+function vSet(){const pv=L('hb_prev');return `<h1>設定</h1><h3>データの同期（iPhoneとiPad）</h3><div class="card"><p class="cap">自分のGitHubの非公開リポジトリに保存し、どちらの端末からも同じデータを使います。</p>
+<input id="rp" placeholder="ユーザー名/リポジトリ名" value="${h(C.repo||'')}" autocapitalize="off" autocorrect="off"><input id="tk" type="password" placeholder="アクセストークン" value="${h(C.token||'')}" autocomplete="off">
+<button class="btn" data-a="cfg">保存して同期</button><div class="cap" style="margin-top:8px">${C.repo?(C.ls?'最終同期 '+new Date(C.ls).toLocaleString('ja-JP'):'未同期'):'未設定'}${C.err?'／'+h(C.err):''}</div></div>
+<h3>バックアップ</h3><div class="card"><div class="row2"><span>最終バックアップ</span><span class="cap">${C.lb?new Date(C.lb).toLocaleDateString('ja-JP'):'なし'}</span></div>
+<div class="row2"><span>保存のお知らせ</span><select data-c="rm">${[[0,'しない'],[7,'1週間ごと'],[30,'1か月ごと']].map(([v,l])=>`<option value="${v}" ${C.remind==v?'selected':''}>${l}</option>`).join('')}</select></div>
+<button class="btn" data-a="bak">バックアップを保存</button><button class="btn2" data-a="rst">バックアップから復元</button>${pv?'<button class="btn2" data-a="undo">復元前の状態に戻す</button>':''}
+<p class="cap" style="margin-top:8px">共有画面で「ファイルに保存」からiCloud Driveを選ぶと、機種変更後もそのファイルから復元できます。現在の記録は${live().length}件です。</p></div><input id="fi" type="file" accept=".json,application/json" hidden>`}
+
+function draw(){const y=$('#app').scrollTop;$('#app').innerHTML={home:vHome,list:vList,stats:vStats,set:vSet}[tab]();$('#app').scrollTop=y;
+$('#tb').innerHTML=[['home','ホーム','M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['list','記録','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['stats','集計','M4 20V10M10 20V4M16 20v-7M22 20H2'],['set','設定','M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 6h.01M9 12h.01M17 18h.01']].map(([k,l,p])=>`<button data-a="tab" data-v="${k}" class="${tab==k?'on':''}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}</button>`).join('')}
+
+function ds(){const s=$('#sh');if(!E){s.className='';s.innerHTML='';return}
+const t=E.t,its=top(t,6),cur=E.i,am=amts(t,cur);
+s.className='on';s.innerHTML=`<div class="sp" data-a="ex"></div><div class="pn"><div class="hd"><button data-a="ex">キャンセル</button><b>${E.edit?'記録を編集':'記録を追加'}</b>${E.edit?'<button class="rd" data-a="del">削除</button>':'<span></span>'}</div>
+${seg([['s','売上'],['c','仕入']],t,'et')}
+<div class="fl"><input type="date" data-c="ed" value="${E.d}"><button data-a="ed" data-v="0">今日</button><button data-a="ed" data-v="1">昨日</button></div>
+<div class="ch">${its.concat(cur&&!E.o&&!its.includes(cur)?[cur]:[]).map(i=>`<button class="${i==cur&&!E.o?'on':''}" data-a="ei" data-v="${h(i)}">${h(i)}</button>`).join('')}<button class="${E.o?'on':''}" data-a="eo">その他</button></div>
+${E.o?`<input placeholder="項目名" value="${h(E.i)}" data-c="ei" list="dl"><datalist id="dl">${top(t,99).map(i=>`<option value="${h(i)}">`).join('')}</datalist>`:''}
+<input placeholder="メモ（任意）" value="${h(E.n)}" data-c="en">
+<div class="amt">${E.a?(+E.a).toLocaleString('ja-JP'):'0'}<small>円</small></div>
+<div class="ch" style="margin:0">${am.map(v=>`<button data-a="ea" data-v="${v}">${v.toLocaleString('ja-JP')}</button>`).join('')}</div>
+<div class="kp">${['1','2','3','4','5','6','7','8','9','00','0','b'].map(k=>`<button data-a="k" data-v="${k}">${k=='b'?'消去':k}</button>`).join('')}</div>
+<button class="btn" data-a="es" data-v="0">保存</button>${E.edit?'':'<button class="btn2" data-a="es" data-v="1">保存して続けて入力</button>'}</div>`}
+
+function openE(r){const l=sorted(live());E=r?{...r,a:r.a?String(r.a):'',n:r.n||'',edit:1}:{t:l[0]?l[0].t:'s',d:today(),i:'',a:'',n:''};if(!r){E.i=top(E.t,1)[0]||'';E.o=!E.i}ds()}
+function commit(go){const a=+E.a||0,i=(E.i||'').trim();if(!i)return toast('項目を選んでください');if(!a&&!confirm('金額が未入力です。このまま保存しますか？'))return;
+const now=Date.now(),rec={id:E.id||'n'+now.toString(36)+Math.random().toString(36).slice(2,5),d:E.d,t:E.t,i,a,n:(E.n||'').trim(),u:now},k=R.findIndex(r=>r.id==rec.id);k<0?R.push(rec):R[k]=rec;save();
+if(go){E={t:E.t,d:E.d,i:E.i,a:'',n:'',o:E.o};toast('保存しました')}else{E=null;toast('保存しました')}ds();draw()}
+
+function act(a,v){switch(a){
+case'tab':tab=v;return draw();case'add':return openE();case'edit':return openE(R.find(r=>r.id==v));
+case'zero':F.t='z';tab='list';return draw();case'ft':F.t=v;return draw();case'cm':F.m='';return draw();
+case'am':A.mode=v;return draw();case'at':A.met=v;return draw();
+case'ex':E=null;return ds();
+case'et':E.t=v;E.i=top(v,1)[0]||'';E.o=!E.i;return ds();
+case'ed':{const d=new Date();d.setDate(d.getDate()-(+v));E.d=ymd(d);return ds()}
+case'ei':E.i=v;E.o=0;return ds();case'eo':E.o=1;E.i='';return ds();case'ea':E.a=v;return ds();
+case'k':E.a=v=='b'?E.a.slice(0,-1):(E.a+v).replace(/^0+/,'').slice(0,8);return ds();
+case'es':return commit(v=='1');
+case'del':if(confirm('この記録を削除しますか？')){const r=R.find(r=>r.id==E.id);r.x=1;r.u=Date.now();save();E=null;ds();draw();toast('削除しました')}return;
+case'cfg':C.repo=$('#rp').value.trim();C.token=$('#tk').value.trim();C.err='';S('hb_cfg',C);return sync(1);
+case'bak':return bak();case'rst':return $('#fi').click();
+case'undo':restore(L('hb_prev').filter(r=>!r.x));return toast('元に戻しました')}}
+
+function restore(rs){S('hb_prev',R);const now=Date.now(),ids=new Set(rs.map(r=>r.id)),m=new Map(R.map(r=>[r.id,r]));
+m.forEach((r,k)=>{if(!ids.has(k)&&!r.x)m.set(k,{...r,x:1,u:now})});rs.forEach(r=>m.set(r.id,{...r,u:now,x:0}));R=[...m.values()];save();draw()}
+
+function bak(){const f=new File([JSON.stringify({app:'hanbai',v:1,exportedAt:new Date().toISOString(),records:live()})],'販売管理_'+today().replace(/-/g,'')+'.json',{type:'application/json'});
+const done=()=>{C.lb=Date.now();S('hb_cfg',C);draw();toast('バックアップを保存しました')};
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).then(done).catch(e=>{if(e.name!='AbortError')toast('保存できませんでした')});
+else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();done()}}
+
+async function sync(man){if(!C.repo||!C.token||sync.b)return;sync.b=1;
+const u=`https://api.github.com/repos/${C.repo}/contents/data.json`,H={Authorization:'Bearer '+C.token,Accept:'application/vnd.github+json'};
+try{for(let k=0;k<3;k++){
+const g=await fetch(u+'?_='+Date.now(),{headers:H,cache:'no-store'});let sha,rem=[];
+if(g.ok){const j=await g.json();sha=j.sha;rem=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))).records||[]}
+else if(g.status!=404)throw new Error(g.status==401?'トークンが正しくありません':g.status==403?'このトークンには権限がありません':'接続エラー（'+g.status+'）');
+const m=new Map(rem.map(r=>[r.id,r]));let push=!g.ok;
+R.forEach(r=>{const o=m.get(r.id);if(!o||o.u<r.u){m.set(r.id,r);push=true}});
+R=[...m.values()];S('hb_data',R);if(!push)break;
+const b=new TextEncoder().encode(JSON.stringify({app:'hanbai',v:1,records:R}));let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+const p=await fetch(u,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'sync',content:btoa(s),sha})});
+if(p.ok)break;if(p.status!=409&&p.status!=422)throw new Error(p.status==404?'リポジトリが見つかりません':'保存エラー（'+p.status+'）')}
+C.ls=Date.now();C.err='';if(man)toast('同期しました')}catch(e){C.err=e.message=='Failed to fetch'?'オフラインです':e.message}
+sync.b=0;S('hb_cfg',C);draw()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v)});
+document.addEventListener('input',e=>{const c=e.target.dataset.c;if(c=='ei')E.i=e.target.value;if(c=='en')E.n=e.target.value});
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
+if(t.id=='fi'){const f=t.files[0];t.value='';if(f)f.text().then(x=>{try{const rs=(JSON.parse(x).records||[]).filter(r=>r&&r.id&&r.i&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&(r.t=='s'||r.t=='c')&&typeof r.a=='number'&&!r.x);if(!rs.length)throw 0;const d=rs.map(r=>r.d).sort();
+if(confirm(`${rs.length}件（${d[0]}〜${d[d.length-1]}）の記録で、現在のデータを置き換えます。よろしいですか？`)){restore(rs);toast('復元しました')}}catch(_){toast('このファイルは読み込めません')}});return}
+if(c=='ed'&&t.value)E.d=t.value;else if(c=='fm'){F.m=t.value;draw()}else if(c=='ay'){A.yr=t.value;draw()}else if(c=='rm'){C.remind=+t.value;S('hb_cfg',C);draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',()=>sync());
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+draw();sync();
+</script></body></html>
