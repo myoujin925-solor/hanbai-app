@@ -65,7 +65,7 @@ const sorted=a=>a.slice().sort((x,y)=>y.d.localeCompare(x.d)||y.u-x.u);
 const fd=d=>+d.slice(0,4)+'年'+ +d.slice(5,7)+'月'+ +d.slice(8)+'日（'+'日月火水木金土'[new Date(d+'T00:00').getDay()]+'）';
 const val=(x,m)=>m=='s'?sum(x,'s'):m=='c'?sum(x,'c'):sum(x,'s')-sum(x,'c');
 const cnt=(t,k,f)=>{const m={};live().filter(r=>r.t==t&&f(r)).forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.keys(m).sort((a,b)=>m[b]-m[a])};
-const top=(t,n)=>cnt(t,'i',()=>1).slice(0,n),amts=(t,i)=>cnt(t,'a',r=>r.i==i&&r.a>0).slice(0,4).map(Number);
+const topI=(t,n)=>cnt(t,'i',()=>1).slice(0,n),amts=(t,i)=>cnt(t,'a',r=>r.i==i&&r.a>0).slice(0,4).map(Number);
 const due=()=>C.remind>0&&live().length&&(!C.lb||Date.now()-C.lb>C.remind*864e5);
 const save=()=>{S('hb_data',R);clearTimeout(save.t);save.t=setTimeout(sync,2500)};
 function toast(m){const t=$('#ts');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',1800)}
@@ -108,19 +108,19 @@ function draw(){const y=$('#app').scrollTop;$('#app').innerHTML={home:vHome,list
 $('#tb').innerHTML=[['home','ホーム','M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['list','記録','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['stats','集計','M4 20V10M10 20V4M16 20v-7M22 20H2'],['set','設定','M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 6h.01M9 12h.01M17 18h.01']].map(([k,l,p])=>`<button data-a="tab" data-v="${k}" class="${tab==k?'on':''}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}</button>`).join('')}
 
 function ds(){const s=$('#sh');if(!E){s.className='';s.innerHTML='';return}
-const t=E.t,its=top(t,6),cur=E.i,am=amts(t,cur);
+const t=E.t,its=topI(t,6),cur=E.i,am=amts(t,cur);
 s.className='on';s.innerHTML=`<div class="sp" data-a="ex"></div><div class="pn"><div class="hd"><button data-a="ex">キャンセル</button><b>${E.edit?'記録を編集':'記録を追加'}</b>${E.edit?'<button class="rd" data-a="del">削除</button>':'<span></span>'}</div>
 ${seg([['s','売上'],['c','仕入']],t,'et')}
 <div class="fl"><input type="date" data-c="ed" value="${E.d}"><button data-a="ed" data-v="0">今日</button><button data-a="ed" data-v="1">昨日</button></div>
 <div class="ch">${its.concat(cur&&!E.o&&!its.includes(cur)?[cur]:[]).map(i=>`<button class="${i==cur&&!E.o?'on':''}" data-a="ei" data-v="${h(i)}">${h(i)}</button>`).join('')}<button class="${E.o?'on':''}" data-a="eo">その他</button></div>
-${E.o?`<input placeholder="項目名" value="${h(E.i)}" data-c="ei" list="dl"><datalist id="dl">${top(t,99).map(i=>`<option value="${h(i)}">`).join('')}</datalist>`:''}
+${E.o?`<input placeholder="項目名" value="${h(E.i)}" data-c="ei" list="dl"><datalist id="dl">${topI(t,99).map(i=>`<option value="${h(i)}">`).join('')}</datalist>`:''}
 <input placeholder="メモ（任意）" value="${h(E.n)}" data-c="en">
 <div class="amt">${E.a?(+E.a).toLocaleString('ja-JP'):'0'}<small>円</small></div>
 <div class="ch" style="margin:0">${am.map(v=>`<button data-a="ea" data-v="${v}">${v.toLocaleString('ja-JP')}</button>`).join('')}</div>
 <div class="kp">${['1','2','3','4','5','6','7','8','9','00','0','b'].map(k=>`<button data-a="k" data-v="${k}">${k=='b'?'消去':k}</button>`).join('')}</div>
 <button class="btn" data-a="es" data-v="0">保存</button>${E.edit?'':'<button class="btn2" data-a="es" data-v="1">保存して続けて入力</button>'}</div>`}
 
-function openE(r){const l=sorted(live());E=r?{...r,a:r.a?String(r.a):'',n:r.n||'',edit:1}:{t:l[0]?l[0].t:'s',d:today(),i:'',a:'',n:''};if(!r){E.i=top(E.t,1)[0]||'';E.o=!E.i}ds()}
+function openE(r){const l=sorted(live());E=r?{...r,a:r.a?String(r.a):'',n:r.n||'',edit:1}:{t:l[0]?l[0].t:'s',d:today(),i:'',a:'',n:''};if(!r){E.i=topI(E.t,1)[0]||'';E.o=!E.i}ds()}
 function commit(go){const a=+E.a||0,i=(E.i||'').trim();if(!i)return toast('項目を選んでください');if(!a&&!confirm('金額が未入力です。このまま保存しますか？'))return;
 const now=Date.now(),rec={id:E.id||'n'+now.toString(36)+Math.random().toString(36).slice(2,5),d:E.d,t:E.t,i,a,n:(E.n||'').trim(),u:now},k=R.findIndex(r=>r.id==rec.id);k<0?R.push(rec):R[k]=rec;save();
 if(go){E={t:E.t,d:E.d,i:E.i,a:'',n:'',o:E.o};toast('保存しました')}else{E=null;toast('保存しました')}ds();draw()}
@@ -130,7 +130,7 @@ case'tab':tab=v;return draw();case'add':return openE();case'edit':return openE(R
 case'zero':F.t='z';tab='list';return draw();case'ft':F.t=v;return draw();case'cm':F.m='';return draw();
 case'am':A.mode=v;return draw();case'at':A.met=v;return draw();
 case'ex':E=null;return ds();
-case'et':E.t=v;E.i=top(v,1)[0]||'';E.o=!E.i;return ds();
+case'et':E.t=v;E.i=topI(v,1)[0]||'';E.o=!E.i;return ds();
 case'ed':{const d=new Date();d.setDate(d.getDate()-(+v));E.d=ymd(d);return ds()}
 case'ei':E.i=v;E.o=0;return ds();case'eo':E.o=1;E.i='';return ds();case'ea':E.a=v;return ds();
 case'k':E.a=v=='b'?E.a.slice(0,-1):(E.a+v).replace(/^0+/,'').slice(0,8);return ds();
@@ -160,7 +160,7 @@ R=[...m.values()];S('hb_data',R);if(!push)break;
 const b=new TextEncoder().encode(JSON.stringify({app:'hanbai',v:1,records:R}));let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
 const p=await fetch(u,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'sync',content:btoa(s),sha})});
 if(p.ok)break;if(p.status!=409&&p.status!=422)throw new Error(p.status==404?'リポジトリが見つかりません':'保存エラー（'+p.status+'）')}
-C.ls=Date.now();C.err='';if(man)toast('同期しました')}catch(e){C.err=e.message=='Failed to fetch'?'オフラインです':e.message}
+C.ls=Date.now();C.err='';if(man)toast('同期しました')}catch(e){C.err=/Failed to fetch|Load failed|NetworkError/.test(e.message)?'オフラインです':e.message}
 sync.b=0;S('hb_cfg',C);draw()}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v)});
